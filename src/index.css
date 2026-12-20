@@ -30,6 +30,7 @@ html {
   background-color: var(--cream);
   color: var(--navy);
   font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
 body {
@@ -37,7 +38,7 @@ body {
   min-height: 100vh;
   background-color: var(--cream);
   color: var(--navy);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Subtle luxury fine-paper grain overlay */

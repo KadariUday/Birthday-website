@@ -1,78 +1,174 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import Intro from './components/Intro';
-import Hero from './components/Hero';
+import CelebrationIntro from './components/CelebrationIntro';
+import CakeStage from './components/CakeStage';
+import YesNoStage from './components/YesNoStage';
+import GiftRevealStage from './components/GiftRevealStage';
+import DarkRoomStage from './components/DarkRoomStage';
+import CelebrationHero from './components/CelebrationHero';
+import SpecialCards from './components/SpecialCards';
+import BirthdayLetter from './components/BirthdayLetter';
 import Memories from './components/Memories';
 import Timeline from './components/Timeline';
-import BirthdayLetter from './components/BirthdayLetter';
-import SpecialCards from './components/SpecialCards';
 import FinalSurprise from './components/FinalSurprise';
 import MusicPlayer from './components/MusicPlayer';
 import { SITE_CONFIG } from './data/memories';
 
+const STAGE_ORDER = [
+  'intro',
+  'celebration-intro',
+  'cake',
+  'yesno',
+  'gift',
+  'darkroom',
+];
+
 const NAV_LINKS = [
+  { href: '#celebration', label: 'Celebrate' },
+  { href: '#special', label: 'Wishes' },
+  { href: '#letter', label: 'Letter' },
   { href: '#memories', label: 'Memories' },
   { href: '#journey', label: 'Journey' },
-  { href: '#letter', label: 'Letter' },
-  { href: '#special', label: 'Special' },
-  { href: '#surprise', label: 'Surprise' },
+  { href: '#surprise', label: 'Finale' },
 ];
 
 export default function App() {
-  const [giftOpened, setGiftOpened] = useState(false);
+  const [stage, setStage] = useState('intro');
   const [showNav, setShowNav] = useState(false);
   const [audioStartSignal, setAudioStartSignal] = useState(0);
+  const [experienceKey, setExperienceKey] = useState(0);
 
-  const handleOpenGift = () => {
-    setGiftOpened(true);
+  const stageIndex = STAGE_ORDER.indexOf(stage);
+
+  const goToStage = (nextStage) => {
+    setStage(nextStage);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const handleStartFromIntro = () => {
     setAudioStartSignal((n) => n + 1);
+    goToStage('celebration-intro');
+  };
+
+  const handleRestartAll = () => {
+    setExperienceKey((k) => k + 1);
+    setShowNav(false);
+    setStage('intro');
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   useEffect(() => {
-    if (!giftOpened) return;
+    if (stage !== 'full') {
+      setShowNav(false);
+      return;
+    }
     const onScroll = () => {
       setShowNav(window.scrollY > window.innerHeight * 0.55);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, [giftOpened]);
+  }, [stage]);
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F5EFE5] text-[#26364A]">
-        {/* Section 1: Full-screen Cinematic Introduction */}
+      <div className="min-h-screen bg-[#F5EFE5] text-[#26364A] overflow-x-clip">
+        {/* Subtle progress indicator during interactive opening stages */}
+        {stage !== 'full' && stageIndex >= 0 && (
+          <div
+            aria-label={`Step ${stageIndex + 1} of ${STAGE_ORDER.length}`}
+            className="pointer-events-none fixed top-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2"
+          >
+            {STAGE_ORDER.map((id, i) => (
+              <span
+                key={id}
+                className={`h-1.5 rounded-full transition-all duration-500 ${
+                  i === stageIndex
+                    ? 'w-6 bg-[#B69A65]'
+                    : i < stageIndex
+                      ? 'w-1.5 bg-[#B69A65]/65'
+                      : stage === 'celebration-intro' || stage === 'yesno'
+                        ? 'w-1.5 bg-[#26364A]/20'
+                        : 'w-1.5 bg-[#F5EFE5]/28'
+                }`}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* Interactive Opening Sequence (Stages 1–8) */}
         <AnimatePresence mode="wait">
-          {!giftOpened && <Intro onOpen={handleOpenGift} />}
+          {stage === 'intro' && (
+            <Intro key={`intro-${experienceKey}`} onContinue={handleStartFromIntro} />
+          )}
+
+          {stage === 'celebration-intro' && (
+            <CelebrationIntro
+              key={`cel-intro-${experienceKey}`}
+              onContinue={() => goToStage('cake')}
+            />
+          )}
+
+          {stage === 'cake' && (
+            <CakeStage
+              key={`cake-${experienceKey}`}
+              onContinue={() => goToStage('yesno')}
+            />
+          )}
+
+          {stage === 'yesno' && (
+            <YesNoStage
+              key={`yesno-${experienceKey}`}
+              onYes={() => goToStage('gift')}
+            />
+          )}
+
+          {stage === 'gift' && (
+            <GiftRevealStage
+              key={`gift-${experienceKey}`}
+              onContinue={() => goToStage('darkroom')}
+            />
+          )}
+
+          {stage === 'darkroom' && (
+            <DarkRoomStage
+              key={`darkroom-${experienceKey}`}
+              onLightsComplete={() => goToStage('full')}
+            />
+          )}
         </AnimatePresence>
 
-        {/* Main Birthday Experience (revealed only after opening the gift) */}
-        {giftOpened && (
+        {/* Full Birthday Celebration Experience (Stages 9–12) */}
+        {stage === 'full' && (
           <motion.div
+            key={`full-${experienceKey}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Subtle Floating Editorial Header */}
+            {/* Floating editorial navigation bar */}
             <header
-              className={`fixed top-0 left-0 right-0 z-30 transition-all duration-500 ${
+              className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
                 showNav
-                  ? 'translate-y-0 opacity-100 bg-[#F5EFE5]/90 backdrop-blur-md border-b border-[#D8C3A5]/50 shadow-[0_6px_24px_-16px_rgba(38,54,74,0.2)]'
+                  ? 'translate-y-0 opacity-100 bg-[#F5EFE5]/92 backdrop-blur-md border-b border-[#D8C3A5]/50 shadow-[0_6px_24px_-16px_rgba(38,54,74,0.2)]'
                   : '-translate-y-4 opacity-0 pointer-events-none'
               }`}
             >
               <nav
                 aria-label="Primary birthday navigation"
-                className="mx-auto flex max-w-6xl items-center justify-between px-6 sm:px-10 h-14"
+                className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-10 h-14"
               >
                 <a
-                  href="#hero"
+                  href="#celebration"
                   className="font-serif italic text-lg text-[#26364A] whitespace-nowrap"
                 >
                   For {SITE_CONFIG.brotherName}
                 </a>
-                <ul className="hidden md:flex items-center gap-7 text-[11px] uppercase tracking-[0.24em] text-[#26364A]/72">
+                <ul className="hidden md:flex items-center gap-6 text-[11px] uppercase tracking-[0.22em] text-[#26364A]/72">
                   {NAV_LINKS.map((link) => (
                     <li key={link.href}>
                       <a
@@ -85,38 +181,38 @@ export default function App() {
                   ))}
                 </ul>
                 <a
-                  href="#surprise"
-                  className="md:hidden text-[11px] uppercase tracking-[0.22em] text-[#8B5E5E]"
+                  href="#memories"
+                  className="md:hidden text-[11px] uppercase tracking-[0.2em] text-[#8B5E5E]"
                 >
-                  Make a Wish
+                  13 Memories
                 </a>
               </nav>
             </header>
 
             <main>
-              {/* Section 2: Birthday Hero */}
-              <Hero />
+              {/* Stage 9: Full Birthday Celebration */}
+              <CelebrationHero />
 
-              {/* Section 3: 13 Beautiful Memories + Full-Screen Lightbox */}
-              <Memories />
-
-              {/* Section 4: Our Journey Timeline */}
-              <Timeline />
-
-              {/* Section 5: A Letter From My Heart */}
-              <BirthdayLetter />
-
-              {/* Section 6: Why You Are Special */}
+              {/* Stage 10a: Heartfelt Wishes Cards */}
               <SpecialCards />
 
-              {/* Section 7: Final Birthday Surprise */}
-              <FinalSurprise />
-            </main>
+              {/* Stage 10b: A Letter From My Heart */}
+              <BirthdayLetter />
 
-            {/* Optional Background Music Control (never autoplays before click) */}
-            <MusicPlayer autoStartSignal={audioStartSignal} />
+              {/* Stage 11a: All 13 Personal Photographs + Lightbox */}
+              <Memories />
+
+              {/* Stage 11b: Our Journey Timeline */}
+              <Timeline />
+
+              {/* Stage 12: Final Emotional Birthday Surprise + Restart */}
+              <FinalSurprise onRestart={handleRestartAll} />
+            </main>
           </motion.div>
         )}
+
+        {/* Persistent Music Play/Pause & Mute Control (never autoplays before interaction) */}
+        <MusicPlayer autoStartSignal={audioStartSignal} />
       </div>
     </MotionConfig>
   );

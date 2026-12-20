@@ -25,7 +25,7 @@ export default function SpecialCards() {
           className="mx-auto mb-16 sm:mb-20 max-w-2xl text-center"
         >
           <p className="text-[11px] sm:text-xs uppercase tracking-[0.34em] text-[#8B5E5E] mb-4">
-            A Few Reasons Among Many
+            Heartfelt Birthday Wishes
           </p>
           <h2 className="font-serif text-4xl sm:text-5xl font-light text-[#26364A]">
             Why You Are Special
