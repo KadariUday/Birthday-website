@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Cake, RotateCcw, Heart } from 'lucide-react';
+import { Cake, RotateCcw, Heart, Phone } from 'lucide-react';
 import BirthdayCake from './BirthdayCake';
 import { FINAL_PHOTO, SITE_CONFIG } from '../data/memories';
 
@@ -269,6 +269,24 @@ export default function FinalSurprise({ onRestart }) {
           <p className="mt-2 text-[11px] uppercase tracking-[0.26em] text-[#F5EFE5]/45 text-balance">
             A Digital Keepsake · Forever Family
           </p>
+
+          <div className="mx-auto my-6 h-px w-12 bg-[#B69A65]/35" />
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-5 text-xs tracking-[0.14em] text-[#D8C3A5]/78">
+            <span className="uppercase">
+              Developed by <strong className="font-medium text-[#F5EFE5]">Kadari Uday</strong>
+            </span>
+            <span aria-hidden="true" className="hidden sm:inline text-[#B69A65]/50">
+              ·
+            </span>
+            <a
+              href="tel:9392438853"
+              className="inline-flex items-center gap-1.5 text-[#D8C3A5] transition-colors hover:text-[#F5EFE5] underline underline-offset-4 decoration-[#B69A65]/50"
+            >
+              <Phone className="h-3.5 w-3.5 text-[#B69A65]" strokeWidth={1.7} />
+              <span>Contact: 9392438853</span>
+            </a>
+          </div>
         </footer>
       </div>
     </section>
