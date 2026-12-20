@@ -32,7 +32,7 @@ function getPhoto(num) {
 }
 
 export const SITE_CONFIG = {
-  brotherName: "[BROTHER'S NAME]",
+  brotherName: 'Vamshi',
   senderName: 'Your Sibling',
   occasionLine: 'A Personal Birthday Edition',
   heroSubtitle:
