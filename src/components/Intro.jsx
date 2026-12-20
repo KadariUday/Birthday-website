@@ -135,8 +135,8 @@ export default function Intro({ onContinue }) {
             />
           </motion.button>
 
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#D8C3A5]/60">
-            Turn up your sound · Optional music inside
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#D8C3A5]/60 text-balance">
+            Wait until you cut the cake for the music
           </p>
         </motion.div>
       </div>

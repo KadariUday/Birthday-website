@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
 import { SITE_CONFIG } from '../data/memories';
 
-export default function MusicPlayer({ autoStartSignal }) {
+const MusicPlayer = forwardRef(function MusicPlayer(_, ref) {
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -16,19 +16,28 @@ export default function MusicPlayer({ autoStartSignal }) {
     audio.loop = true;
   }, []);
 
-  // Only start playback after explicit user click
-  useEffect(() => {
-    if (!autoStartSignal || audioUnavailable) return;
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    const playPromise = audio.play();
-    if (playPromise && typeof playPromise.then === 'function') {
-      playPromise
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
-    }
-  }, [autoStartSignal, audioUnavailable]);
+  // Expose synchronous play() so it runs directly inside user click gestures (e.g. Cut The Cake)
+  useImperativeHandle(ref, () => ({
+    startMusic() {
+      const audio = audioRef.current;
+      if (!audio || audioUnavailable) return;
+      audio.muted = false;
+      setIsMuted(false);
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => setIsPlaying(true))
+          .catch(() => setIsPlaying(false));
+      }
+    },
+    stopMusic() {
+      const audio = audioRef.current;
+      if (!audio) return;
+      audio.pause();
+      audio.currentTime = 0;
+      setIsPlaying(false);
+    },
+  }));
 
   const togglePlayback = () => {
     const audio = audioRef.current;
@@ -64,7 +73,7 @@ export default function MusicPlayer({ autoStartSignal }) {
       <audio
         ref={audioRef}
         src={SITE_CONFIG.audioUrl}
-        preload="none"
+        preload="auto"
         onError={() => setAudioUnavailable(true)}
         onEnded={() => setIsPlaying(false)}
       />
@@ -114,4 +123,6 @@ export default function MusicPlayer({ autoStartSignal }) {
       </motion.div>
     </>
   );
-}
+});
+
+export default MusicPlayer;

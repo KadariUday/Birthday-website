@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import Intro from './components/Intro';
 import CelebrationIntro from './components/CelebrationIntro';
@@ -36,8 +36,8 @@ const NAV_LINKS = [
 export default function App() {
   const [stage, setStage] = useState('intro');
   const [showNav, setShowNav] = useState(false);
-  const [audioStartSignal, setAudioStartSignal] = useState(0);
   const [experienceKey, setExperienceKey] = useState(0);
+  const musicRef = useRef(null);
 
   const stageIndex = STAGE_ORDER.indexOf(stage);
 
@@ -47,11 +47,16 @@ export default function App() {
   };
 
   const handleStartFromIntro = () => {
-    setAudioStartSignal((n) => n + 1);
+    // Music stays quiet until the cake is cut
     goToStage('celebration-intro');
   };
 
+  const handleCakeCut = () => {
+    musicRef.current?.startMusic();
+  };
+
   const handleRestartAll = () => {
+    musicRef.current?.stopMusic();
     setExperienceKey((k) => k + 1);
     setShowNav(false);
     setStage('intro');
@@ -116,6 +121,7 @@ export default function App() {
           {stage === 'cake' && (
             <CakeStage
               key={`cake-${experienceKey}`}
+              onCakeCut={handleCakeCut}
               onContinue={() => goToStage('yesno')}
             />
           )}
@@ -211,8 +217,8 @@ export default function App() {
           </motion.div>
         )}
 
-        {/* Persistent Music Play/Pause & Mute Control (never autoplays before interaction) */}
-        <MusicPlayer autoStartSignal={audioStartSignal} />
+        {/* Persistent Music Play/Pause & Mute Control (starts automatically on cake cut) */}
+        <MusicPlayer ref={musicRef} />
       </div>
     </MotionConfig>
   );

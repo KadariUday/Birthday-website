@@ -1,6 +1,12 @@
 import { motion, AnimatePresence } from 'framer-motion';
 
-export default function BirthdayCake({ lit, size = 'md', darkSurface = true }) {
+export default function BirthdayCake({
+  lit,
+  cutting = false,
+  cut = false,
+  size = 'md',
+  darkSurface = true,
+}) {
   const candles = [
     { x: 112, y: 74, h: 36, stripe: '#B69A65' },
     { x: 146, y: 65, h: 45, stripe: '#8B5E5E' },
@@ -224,6 +230,59 @@ export default function BirthdayCake({ lit, size = 'md', darkSurface = true }) {
           )}
         </g>
       ))}
+
+      {/* Subtle vertical slice line revealed once cake is cut */}
+      <AnimatePresence>
+        {cut && (
+          <motion.line
+            key="cake-slice"
+            x1="146"
+            y1="100"
+            x2="146"
+            y2="204"
+            stroke="#5D4432"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.72 }}
+            transition={{ duration: 0.55, ease: 'easeOut' }}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Elegant champagne-gold cake knife animation during cut */}
+      <AnimatePresence>
+        {cutting && (
+          <motion.g
+            key="cake-knife"
+            initial={{ y: -42, x: 26, rotate: -14, opacity: 0 }}
+            animate={{ y: 44, x: 0, rotate: 0, opacity: [0, 1, 1, 0] }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: '146px 100px' }}
+          >
+            {/* Blade */}
+            <path
+              d="M144 58 L149 58 L147.5 140 Q146 146 144.5 140 Z"
+              fill="#F5EFE5"
+              stroke="#B69A65"
+              strokeWidth="0.9"
+            />
+            {/* Handle */}
+            <rect
+              x="143"
+              y="26"
+              width="7"
+              height="33"
+              rx="3"
+              fill="#8B5E5E"
+              stroke="#B69A65"
+              strokeWidth="0.8"
+            />
+            <circle cx="146.5" cy="30" r="1.4" fill="#D8C3A5" />
+          </motion.g>
+        )}
+      </AnimatePresence>
     </svg>
   );
 }
