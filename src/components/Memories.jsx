@@ -246,8 +246,8 @@ export default function Memories() {
         <div className="mb-24 sm:mb-32">
           <ChapterHeading
             label="Chapter One"
-            title="Where the Laughter Started"
-            description="A warm scrapbook of the moments that shaped us."
+            title="Beginnings, Style & Focus"
+            description="From wide-eyed childhood throwbacks to timeless style and creative passion."
           />
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="md:col-span-4 md:mt-6">
@@ -266,8 +266,8 @@ export default function Memories() {
         <div className="mb-24 sm:mb-32">
           <ChapterHeading
             label="Chapter Two"
-            title="Unforgettable Days Together"
-            description="Big smiles, unplanned detours, and the quiet comfort of having you right there."
+            title="City Nights & Calm Strength"
+            description="Bright lights, quiet composure, easygoing greenery, and effortless craft."
           />
           <div className="mx-auto max-w-4xl mb-16 sm:mb-20">
             <MemoryFrame memory={m5} onOpen={setSelected} index={4} />
@@ -289,8 +289,8 @@ export default function Memories() {
         <div className="mb-24 sm:mb-28">
           <ChapterHeading
             label="Chapter Three"
-            title="Moments We Will Always Keep"
-            description="Stories that never get old, no matter how many times we retell them."
+            title="Warmth, Waves & Golden Light"
+            description="The softest heart, fearless energy, timeless nostalgia, and sunset radiance."
           />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-16 sm:mb-20">
             <div className="lg:col-span-5">
@@ -314,7 +314,7 @@ export default function Memories() {
         <div className="mx-auto max-w-4xl">
           <ChapterHeading
             label="Forever Frame"
-            title="Always & Beyond"
+            title="Here's to Always Smiling"
           />
           <MemoryFrame memory={m13} onOpen={setSelected} index={12} />
         </div>

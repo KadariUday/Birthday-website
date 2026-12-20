@@ -48,8 +48,8 @@ export const SITE_CONFIG = {
 };
 
 /**
- * All 13 personal photographs — every single photo is rendered in Section 3
- * AND curated across the Hero, Timeline, and Final Surprise.
+ * All 13 personal photographs — captions crafted specifically to match
+ * every actual photo while preserving original aspect ratios.
  *
  * layout options used inside Section 3:
  *  - 'polaroid'  : Classic white border with subtle tilt & caption
@@ -63,9 +63,9 @@ export const MEMORIES = [
     src: getPhoto(1),
     number: '01',
     chapter: 'Opening Portrait',
-    title: 'The Person This Is All For',
+    title: 'That Genuine Smile',
     caption:
-      'One of my favorite photos of you — the calm strength, the genuine smile, and the heart behind it all.',
+      'Vintage film warmth, relaxed on the sofa, and that effortless smile that instantly lights up every room you walk into.',
     layout: 'editorial',
     tilt: 0,
   },
@@ -73,10 +73,10 @@ export const MEMORIES = [
     id: 2,
     src: getPhoto(2),
     number: '02',
-    chapter: 'Chapter One',
-    title: 'Where Our Story Began',
+    chapter: 'The Early Years',
+    title: 'Tiny Boss With a Toy Phone',
     caption:
-      'Looking back at where it all started still brings the warmest smile. Every chapter since has been better with you in it.',
+      'Big curious eyes, wild baby curls, and already taking very important calls on a yellow toy phone—right where the whole story began.',
     layout: 'polaroid',
     tilt: -2.2,
   },
@@ -84,10 +84,10 @@ export const MEMORIES = [
     id: 3,
     src: getPhoto(3),
     number: '03',
-    chapter: 'Chapter One',
-    title: 'Side by Side',
+    chapter: 'Style & Grace',
+    title: 'Classic Black & White',
     caption:
-      'Through every small win and every quiet day, knowing you are in my corner changes everything.',
+      'Effortless style, quiet confidence, and timeless monochrome tones—framed right in the afternoon light.',
     layout: 'scrapbook',
     tilt: 1.6,
   },
@@ -95,21 +95,21 @@ export const MEMORIES = [
     id: 4,
     src: getPhoto(4),
     number: '04',
-    chapter: 'Chapter One',
-    title: 'That Unforgettable Laugh',
+    chapter: 'In His Element',
+    title: 'In The Zone',
     caption:
-      'The kind of laughter that starts over nothing at all and turns into the funniest memory of the whole year.',
+      'Headphones on, eyes locked on the timeline, completely immersed in creating something great. Your focus and passion are truly inspiring.',
     layout: 'polaroid',
-    tilt: 2.0,
+    tilt: 1.8,
   },
   {
     id: 5,
     src: getPhoto(5),
     number: '05',
-    chapter: 'Chapter Two',
-    title: 'Golden Light, Better Company',
+    chapter: 'City Nights',
+    title: 'Chasing Bright Nights',
     caption:
-      'Some frames capture more than a moment — they hold the exact feeling of being exactly where you belong.',
+      'Illuminated domes glowing behind, traffic blurring past, and you taking in the night with calm composure.',
     layout: 'cinematic',
     tilt: 0,
   },
@@ -117,10 +117,10 @@ export const MEMORIES = [
     id: 6,
     src: getPhoto(6),
     number: '06',
-    chapter: 'Chapter Two',
-    title: 'Partners in Mischief',
+    chapter: 'Calm & Composed',
+    title: 'Quiet Strength',
     caption:
-      'Half of our best stories begin with a terrible idea and end with us laughing too hard to explain what happened.',
+      'Minimal, grounded, and effortlessly sharp—proof that sometimes the quietest frames leave the deepest impression.',
     layout: 'scrapbook',
     tilt: -1.8,
   },
@@ -128,10 +128,10 @@ export const MEMORIES = [
     id: 7,
     src: getPhoto(7),
     number: '07',
-    chapter: 'Chapter Two',
-    title: 'The Quiet Simple Days',
+    chapter: 'Simple Days',
+    title: 'Easygoing Energy',
     caption:
-      'No grand occasion needed — somehow the most ordinary afternoons turn into my favorite memories with you.',
+      'Surrounded by greenery and calm air—just being yourself, relaxed, warm, and genuinely at ease.',
     layout: 'polaroid',
     tilt: 1.4,
   },
@@ -139,10 +139,10 @@ export const MEMORIES = [
     id: 8,
     src: getPhoto(8),
     number: '08',
-    chapter: 'Chapter Two',
-    title: 'Unspoken Understanding',
+    chapter: 'Tradition Meets Craft',
+    title: 'Sharp, Rooted & Creative',
     caption:
-      'A single glance across the room says more than a hundred words ever could. Classic sibling language.',
+      'Crisp embroidered kurta, cool shades, arms folded by the desk—bringing warmth, style, and creative spirit wherever you go.',
     layout: 'editorial',
     tilt: 0,
   },
@@ -150,10 +150,10 @@ export const MEMORIES = [
     id: 9,
     src: getPhoto(9),
     number: '09',
-    chapter: 'Chapter Three',
-    title: 'Little Adventures',
+    chapter: 'Pure Heart',
+    title: 'The Softest Side of You',
     caption:
-      'Taking the scenic route, finding unexpected joy, and turning every outing into a story worth retelling.',
+      'Holding a little one close under birthday balloons with the gentlest smile—a reminder of just how loving and caring your heart truly is.',
     layout: 'polaroid',
     tilt: -1.5,
   },
@@ -161,10 +161,10 @@ export const MEMORIES = [
     id: 10,
     src: getPhoto(10),
     number: '10',
-    chapter: 'Chapter Three',
-    title: 'One for the Forever Album',
+    chapter: 'Wild & Free',
+    title: 'Standing Strong Against the Waves',
     caption:
-      'If I could bottle one feeling and keep it forever, it would look and feel a whole lot like this snapshot.',
+      'Barefoot on the dark rocks as the ocean bursts behind you—bold, smiling, and completely alive in the moment.',
     layout: 'cinematic',
     tilt: 0,
   },
@@ -172,10 +172,10 @@ export const MEMORIES = [
     id: 11,
     src: getPhoto(11),
     number: '11',
-    chapter: 'Chapter Three',
-    title: 'Steady Through Every Season',
+    chapter: 'Throwback Treasure',
+    title: 'All Dressed Up & Unstoppable',
     caption:
-      'No matter how busy or loud life gets, you have always been someone I can genuinely count on.',
+      'Little dark jacket, proud stance, and the sweetest innocent gaze—a throwback frame that never fails to melt every heart.',
     layout: 'scrapbook',
     tilt: 1.8,
   },
@@ -183,10 +183,10 @@ export const MEMORIES = [
     id: 12,
     src: getPhoto(12),
     number: '12',
-    chapter: 'Chapter Three',
-    title: 'Stories We Still Tell',
+    chapter: 'Golden Hour',
+    title: 'Golden Light Suits You',
     caption:
-      'We have replayed this memory a dozen times, and somehow it still gets a little funnier every single time.',
+      'Sunset light catching every detail of the cream kurta—a frame that feels as warm, radiant, and genuine as the person inside it.',
     layout: 'polaroid',
     tilt: -2.0,
   },
@@ -194,10 +194,10 @@ export const MEMORIES = [
     id: 13,
     src: getPhoto(13),
     number: '13',
-    chapter: 'Forever',
-    title: 'Always & Beyond',
+    chapter: 'Forever Frame',
+    title: "Here's to Always Smiling",
     caption:
-      'No matter where the next chapters lead us, this bond remains one of the greatest gifts of my life.',
+      'No matter where life takes you next, may you always carry this joy, this confidence, and this unmistakable smile.',
     layout: 'editorial',
     tilt: 0,
   },
@@ -210,52 +210,53 @@ export const HERO_PHOTO = MEMORIES[0];
 export const FINAL_PHOTO = MEMORIES[12];
 
 /**
- * Section 4: Timeline milestones (no invented dates or specific events)
+ * Section 4: Timeline milestones tailored cleanly to the photos
+ * (no invented dates or unverified personal events)
  */
 export const TIMELINE_ITEMS = [
   {
     id: 't1',
-    label: 'The Early Days',
+    label: 'The Beginning',
     mood: 'Sweet & Nostalgic',
-    title: 'Growing Up Together',
+    title: 'Little Curls & Big Curiosity',
     message:
-      'From tiny disagreements to sharing the same roof, every early chapter quietly built a bond that time can never undo.',
+      'From tiny toy phones and adorable dressed-up throwbacks to growing into the person we admire today, every step has been worth treasuring.',
     photo: MEMORIES[1],
   },
   {
     id: 't2',
-    label: 'The Funny Chapter',
-    mood: 'Chaos & Laughter',
-    title: 'Inside Jokes Nobody Else Gets',
+    label: 'Your Craft',
+    mood: 'In The Zone',
+    title: 'Focused On What You Love',
     message:
-      'Teasing each other relentlessly, making faces at the worst possible times, and laughing until our sides actually hurt.',
-    photo: MEMORIES[5],
+      'Headphones on, eyes fixed on every detail—watching you pour your heart into your creative work is genuinely inspiring.',
+    photo: MEMORIES[3],
   },
   {
     id: 't3',
-    label: 'The Quiet Moments',
-    mood: 'Meaningful',
-    title: 'Always Showing Up',
+    label: 'Your Style',
+    mood: 'Grounded & Sharp',
+    title: 'Quiet Confidence & Warmth',
     message:
-      'Even in the moments we do not say much, just knowing my brother has my back has always meant more than words.',
+      'Whether in classic black-and-white frames or traditional kurtas, you always carry yourself with effortless grace and a kind heart.',
     photo: MEMORIES[7],
   },
   {
     id: 't4',
-    label: 'The Good Times',
+    label: 'Wild Spirit',
     mood: 'Unforgettable',
-    title: 'Ordinary Days Turned Golden',
+    title: 'Bold Moments & City Lights',
     message:
-      'Some of the best memories were never planned — they just happened whenever we were in the same place at the same time.',
+      'From standing barefoot as ocean waves crash behind you to soaking in glowing city nights, you truly live every moment fully.',
     photo: MEMORIES[9],
   },
   {
     id: 't5',
     label: 'Here & Always',
-    mood: 'Forever Bond',
-    title: 'And So Many Chapters Ahead',
+    mood: 'Forever Family',
+    title: 'May That Smile Never Fade',
     message:
-      'Here is to every dream you are chasing, every laugh waiting ahead, and a lifetime of brotherhood still to unfold.',
+      'Here is to every golden hour waiting ahead, every dream you are chasing, and a lifetime of brotherhood still to unfold.',
     photo: MEMORIES[12],
   },
 ];
