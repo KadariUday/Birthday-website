@@ -24,7 +24,7 @@ export default function Intro({ onContinue }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, y: -18, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } }}
-      className="relative min-h-[100svh] w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#16202C] via-[#202F42] to-[#17212E] text-[#F5EFE5] px-6 py-16"
+      className="relative min-h-[100svh] w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#16202C] via-[#202F42] to-[#17212E] text-[#F5EFE5] px-6 pt-16 pb-24 sm:py-16"
       aria-label="Mysterious birthday opening screen"
     >
       {/* Subtle radial warm light behind typography */}

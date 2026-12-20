@@ -25,7 +25,7 @@ export default function GiftRevealStage({ onContinue }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, y: -18, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }}
-      className="relative min-h-[100svh] w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#26364A] via-[#213044] to-[#1B2736] text-[#F5EFE5] px-6 py-20"
+      className="relative min-h-[100svh] w-full flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#26364A] via-[#213044] to-[#1B2736] text-[#F5EFE5] px-5 pt-16 pb-24 sm:px-6 sm:py-20"
       aria-label="Surprise gift box reveal"
     >
       <div
@@ -57,7 +57,7 @@ export default function GiftRevealStage({ onContinue }) {
         </motion.h2>
 
         {/* Animated Luxury Gift Box */}
-        <div className="relative mt-14 mb-8 flex h-[220px] w-[220px] items-end justify-center">
+        <div className="relative mt-10 sm:mt-14 mb-6 sm:mb-8 flex h-[200px] sm:h-[220px] w-[200px] sm:w-[220px] items-end justify-center scale-90 sm:scale-100">
           {/* Floating hearts burst out when box opens */}
           <AnimatePresence>
             {opened && (

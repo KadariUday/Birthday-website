@@ -40,7 +40,7 @@ export default function CelebrationHero() {
   return (
     <section
       id="celebration"
-      className="paper-grain relative min-h-[100svh] flex items-center overflow-hidden bg-[#F5EFE5] pt-18 pb-28 sm:pt-28 sm:pb-24 px-6 sm:px-10 lg:px-16"
+      className="paper-grain relative min-h-[100svh] flex items-center overflow-hidden bg-[#F5EFE5] pt-14 pb-28 sm:pt-28 sm:pb-24 px-5 sm:px-10 lg:px-16"
     >
       {/* Warm golden editorial wash */}
       <div
@@ -72,7 +72,7 @@ export default function CelebrationHero() {
                 borderTopColor: col,
                 transformOrigin: 'top center',
               }}
-              className="block w-0 h-0 border-l-[16px] sm:border-l-[22px] border-r-[16px] sm:border-r-[22px] border-t-[26px] sm:border-t-[34px] border-l-transparent border-r-transparent opacity-85 drop-shadow-sm"
+              className="block w-0 h-0 border-l-[12px] sm:border-l-[22px] border-r-[12px] sm:border-r-[22px] border-t-[20px] sm:border-t-[34px] border-l-transparent border-r-transparent opacity-85 drop-shadow-sm"
             />
           ))}
         </div>
@@ -133,23 +133,25 @@ export default function CelebrationHero() {
       </AnimatePresence>
 
       <div className="relative z-10 mx-auto w-full max-w-6xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center">
           {/* Celebration headline */}
           <div className="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
-              className="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-[#8B5E5E] mb-4 text-balance"
+              className="text-[10px] sm:text-xs uppercase tracking-[0.26em] sm:tracking-[0.3em] text-[#8B5E5E] mb-3 sm:mb-4"
             >
-              The Lights Are On · The Party Begins
+              <span className="block sm:inline">The Lights Are On</span>
+              <span aria-hidden="true" className="hidden sm:inline mx-2">·</span>
+              <span className="block sm:inline mt-0.5 sm:mt-0">The Party Begins</span>
             </motion.p>
 
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.12 }}
-              className="font-serif text-[2.5rem] sm:text-6xl xl:text-[4.2rem] font-normal uppercase leading-[1.08] tracking-[0.03em] text-[#26364A]"
+              className="font-serif text-[2.2rem] sm:text-6xl xl:text-[4.2rem] font-normal uppercase leading-[1.06] tracking-[0.03em] text-[#26364A]"
             >
               Let&apos;s Celebrate, {SITE_CONFIG.brotherName}!{' '}
               <span aria-hidden="true" className="normal-case inline-block">
@@ -161,26 +163,26 @@ export default function CelebrationHero() {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.85, delay: 0.35 }}
-              className="my-7 h-px w-24 bg-[#B69A65] mx-auto lg:mx-0 origin-left"
+              className="my-4 sm:my-7 h-px w-24 bg-[#B69A65] mx-auto lg:mx-0 origin-left"
             />
 
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.45 }}
-              className="mx-auto lg:mx-0 max-w-xl font-serif text-xl sm:text-2xl font-light leading-relaxed text-[#26364A]/85"
+              className="mx-auto lg:mx-0 max-w-xl font-serif text-lg sm:text-2xl font-light leading-snug sm:leading-relaxed text-[#26364A]/85 text-balance"
             >
               {SITE_CONFIG.heroSubtitle} Scroll through every wish, handwritten note, and all 13 memories crafted just for you.
             </motion.p>
 
             {/* Interactive celebration controls */}
-            <div className="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <div className="mt-6 sm:mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
               <motion.button
                 type="button"
                 onClick={() => setBurstCount((c) => c + 1)}
                 whileHover={{ y: -2, scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex min-h-[50px] items-center gap-2.5 bg-[#26364A] px-7 py-3.5 text-xs uppercase tracking-[0.22em] text-[#F5EFE5] shadow-[0_14px_28px_-14px_rgba(38,54,74,0.5)] transition-colors hover:bg-[#1B2736] cursor-pointer"
+                className="inline-flex min-h-[46px] sm:min-h-[50px] items-center gap-2.5 bg-[#26364A] px-6 sm:px-7 py-3 text-xs uppercase tracking-[0.2em] sm:tracking-[0.22em] text-[#F5EFE5] shadow-[0_14px_28px_-14px_rgba(38,54,74,0.5)] transition-colors hover:bg-[#1B2736] cursor-pointer"
               >
                 <PartyPopper className="h-4 w-4 text-[#D8C3A5]" strokeWidth={1.7} />
                 <span>{burstCount > 0 ? 'Pop More Confetti' : 'Pop Confetti'}</span>
@@ -188,7 +190,7 @@ export default function CelebrationHero() {
 
               <a
                 href="#memories"
-                className="inline-flex min-h-[50px] items-center gap-2 border border-[#B69A65]/80 bg-[#FFFFFF]/70 px-7 py-3.5 text-xs uppercase tracking-[0.22em] text-[#26364A] transition-colors hover:bg-[#D8C3A5]/45"
+                className="inline-flex min-h-[46px] sm:min-h-[50px] items-center gap-2 border border-[#B69A65]/80 bg-[#FFFFFF]/70 px-6 sm:px-7 py-3 text-xs uppercase tracking-[0.2em] sm:tracking-[0.22em] text-[#26364A] transition-colors hover:bg-[#D8C3A5]/45"
               >
                 <span>View 13 Memories</span>
               </a>
@@ -202,7 +204,7 @@ export default function CelebrationHero() {
             transition={{ duration: 0.95, delay: 0.25 }}
             className="lg:col-span-5 order-1 lg:order-2 flex justify-center"
           >
-            <div className="relative w-full max-w-[250px] sm:max-w-[360px] lg:max-w-[390px]">
+            <div className="relative w-full max-w-[195px] sm:max-w-[340px] lg:max-w-[390px]">
               <div
                 aria-hidden="true"
                 className="absolute -bottom-4 -right-4 inset-0 border border-[#B69A65]/50 bg-[#D8C3A5]/30"
@@ -225,7 +227,7 @@ export default function CelebrationHero() {
         </div>
 
         {/* Scroll down cue */}
-        <div className="mt-14 lg:mt-16 flex justify-center">
+        <div className="mt-8 sm:mt-14 lg:mt-16 flex justify-center">
           <a
             href="#special"
             className="flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-[#26364A]/55 hover:text-[#26364A] transition-colors"

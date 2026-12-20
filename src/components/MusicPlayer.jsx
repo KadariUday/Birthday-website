@@ -82,7 +82,7 @@ const MusicPlayer = forwardRef(function MusicPlayer(_, ref) {
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex items-center gap-1 rounded-full border border-[#B69A65]/55 bg-[#26364A]/92 p-1.5 text-[#F5EFE5] shadow-[0_14px_30px_-14px_rgba(27,39,54,0.65)] backdrop-blur-md"
+        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] sm:bottom-5 sm:right-5 z-50 flex items-center gap-1 rounded-full border border-[#B69A65]/55 bg-[#26364A]/92 p-1.5 text-[#F5EFE5] shadow-[0_14px_30px_-14px_rgba(27,39,54,0.65)] backdrop-blur-md"
         role="group"
         aria-label="Background music controls"
       >

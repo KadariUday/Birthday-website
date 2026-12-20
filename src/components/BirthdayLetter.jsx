@@ -5,7 +5,7 @@ import { LETTER_PARAGRAPHS, SITE_CONFIG } from '../data/memories';
 
 export default function BirthdayLetter() {
   const sectionRef = useRef(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.25 });
+  const inView = useInView(sectionRef, { once: true, amount: 0.12 });
 
   const fullText = useMemo(() => LETTER_PARAGRAPHS.join('\n\n'), []);
   const [typedCount, setTypedCount] = useState(0);
@@ -56,7 +56,7 @@ export default function BirthdayLetter() {
     <section
       ref={sectionRef}
       id="letter"
-      className="relative bg-[#FFFFFF] py-24 sm:py-32 px-6 sm:px-10 lg:px-16 overflow-hidden"
+      className="relative bg-[#FFFFFF] py-16 sm:py-28 lg:py-32 px-4 sm:px-10 lg:px-16 overflow-x-clip"
     >
       {/* Subtle decorative warm wash */}
       <div
@@ -91,23 +91,23 @@ export default function BirthdayLetter() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-          className="letter-paper relative mx-auto max-w-[44rem] rounded-[2px] px-7 py-12 sm:px-14 sm:py-16"
+          className="letter-paper relative mx-auto max-w-[44rem] rounded-[2px] px-5 py-9 sm:px-14 sm:py-16"
         >
           {/* Decorative top corner stamp / wax seal accent */}
-          <div className="mb-8 flex items-center justify-between border-b border-[#B69A65]/30 pb-5">
+          <div className="mb-6 sm:mb-8 flex items-center justify-between border-b border-[#B69A65]/30 pb-4 sm:pb-5">
             <span className="font-serif italic text-lg text-[#8B5E5E]">
               Dear Brother,
             </span>
             <span
               aria-hidden="true"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#8B5E5E] text-[#F5EFE5] shadow-[inset_0_2px_6px_rgba(255,255,255,0.2),0_6px_14px_-6px_rgba(139,94,94,0.6)]"
+              className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[#8B5E5E] text-[#F5EFE5] shadow-[inset_0_2px_6px_rgba(255,255,255,0.2),0_6px_14px_-6px_rgba(139,94,94,0.6)]"
             >
               <Feather className="h-4 w-4" strokeWidth={1.6} />
             </span>
           </div>
 
           {/* Typed handwritten body */}
-          <div className="min-h-[340px] sm:min-h-[360px] space-y-5 font-hand text-[24px] sm:text-[28px] leading-[1.52] text-[#26364A]">
+          <div className="min-h-[280px] sm:min-h-[360px] space-y-4 sm:space-y-5 font-hand text-[21px] sm:text-[27px] leading-[1.48] sm:leading-[1.52] text-[#26364A]">
             {paragraphs.map((para, i) => (
               <p key={i} className="m-0">
                 {para}

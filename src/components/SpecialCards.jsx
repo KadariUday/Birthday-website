@@ -14,52 +14,52 @@ export default function SpecialCards() {
   return (
     <section
       id="special"
-      className="paper-grain relative bg-[#F5EFE5] py-24 sm:py-32 px-6 sm:px-10 lg:px-16 overflow-hidden"
+      className="paper-grain relative bg-[#F5EFE5] py-16 sm:py-28 lg:py-32 px-4 sm:px-10 lg:px-16 overflow-x-clip"
     >
       <div className="relative z-10 mx-auto max-w-6xl">
         <motion.header
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mb-16 sm:mb-20 max-w-2xl text-center"
+          className="mx-auto mb-12 sm:mb-20 max-w-2xl text-center px-2"
         >
           <p className="text-[11px] sm:text-xs uppercase tracking-[0.34em] text-[#8B5E5E] mb-4">
             Heartfelt Birthday Wishes
           </p>
-          <h2 className="font-serif text-4xl sm:text-5xl font-light text-[#26364A]">
+          <h2 className="font-serif text-[2.2rem] sm:text-5xl font-light text-[#26364A] text-balance">
             Why You Are Special
           </h2>
-          <p className="mt-4 font-serif italic text-xl text-[#26364A]/72">
+          <p className="mt-4 font-serif italic text-lg sm:text-xl text-[#26364A]/72 text-balance">
             No list could ever hold it all, but these five always come first.
           </p>
           <div className="mx-auto mt-6 h-px w-20 bg-[#B69A65]/75" />
         </motion.header>
 
-        {/* Balanced 5-card luxury layout: 3 on row 1, 2 centered on row 2 */}
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-6 lg:gap-8">
+        {/* Responsive layout: 1 col mobile -> 2 col tablet -> balanced 3+2 desktop */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 lg:gap-8">
           {SPECIAL_CARDS.map((card, index) => {
             const Icon = ICONS[card.icon] || Heart;
             const spanClass =
               index < 3
-                ? 'md:col-span-2'
+                ? 'lg:col-span-2'
                 : index === 3
-                  ? 'md:col-span-2 md:col-start-2'
-                  : 'md:col-span-2 md:col-start-4';
+                  ? 'lg:col-span-2 lg:col-start-2'
+                  : 'sm:col-span-2 sm:max-w-md sm:mx-auto sm:w-full lg:max-w-none lg:mx-0 lg:col-span-2 lg:col-start-4';
 
             return (
               <motion.article
                 key={card.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.15 }}
                 whileHover={{ y: -6 }}
                 transition={{
                   duration: 0.75,
-                  delay: index * 0.08,
+                  delay: index * 0.06,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`group relative flex flex-col justify-between bg-[#FFFFFF] p-8 sm:p-9 border border-[#D8C3A5]/55 shadow-[0_18px_40px_-28px_rgba(38,54,74,0.28)] transition-shadow duration-400 hover:shadow-[0_26px_52px_-26px_rgba(38,54,74,0.34)] ${spanClass}`}
+                className={`group relative flex flex-col justify-between bg-[#FFFFFF] p-6 sm:p-8 lg:p-9 border border-[#D8C3A5]/55 shadow-[0_18px_40px_-28px_rgba(38,54,74,0.28)] transition-shadow duration-400 hover:shadow-[0_26px_52px_-26px_rgba(38,54,74,0.34)] ${spanClass}`}
               >
                 {/* Delicate top gold accent bar */}
                 <span

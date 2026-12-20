@@ -20,20 +20,23 @@ function MemoryFrame({ memory, onOpen, index, className = '' }) {
 
   return (
     <motion.figure
-      initial={{ opacity: 0, y: 28, rotate: baseRotate }}
-      whileInView={{ opacity: 1, y: 0, rotate: baseRotate }}
-      viewport={{ once: true, amount: 0.16 }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
       whileHover={{
         y: -7,
         rotate: 0,
         transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
       }}
       transition={{
-        duration: 0.85,
-        delay: Math.min((index % 3) * 0.08, 0.2),
+        duration: 0.8,
+        delay: Math.min((index % 3) * 0.07, 0.18),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`group relative cursor-pointer ${className}`}
+      style={{ '--card-tilt': `${baseRotate}deg` }}
+      className={`group relative cursor-pointer ${
+        baseRotate !== 0 ? 'sm:[transform:rotate(var(--card-tilt))]' : ''
+      } ${className}`}
       onClick={() => onOpen(memory)}
     >
       {/* Subtle washi tape for scrapbook cards */}
@@ -190,34 +193,34 @@ export default function Memories() {
   return (
     <section
       id="memories"
-      className="relative bg-[#FFFFFF] py-24 sm:py-32 px-6 sm:px-10 lg:px-16 overflow-hidden"
+      className="relative bg-[#FFFFFF] py-16 sm:py-28 lg:py-32 px-4 sm:px-10 lg:px-16 overflow-x-clip"
     >
       {/* Delicate top hairline divider */}
-      <div aria-hidden="true" className="editorial-rule mx-auto max-w-5xl mb-20 sm:mb-24" />
+      <div aria-hidden="true" className="editorial-rule mx-auto max-w-5xl mb-14 sm:mb-24" />
 
       <div className="mx-auto max-w-6xl">
         {/* Section header */}
         <motion.header
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mb-20 sm:mb-24 max-w-3xl text-center"
+          className="mx-auto mb-14 sm:mb-24 max-w-3xl text-center px-2"
         >
           <p className="text-[11px] sm:text-xs uppercase tracking-[0.34em] text-[#8B5E5E] mb-4">
             The Gallery · 13 Photographs
           </p>
-          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl font-light leading-[1.1] text-[#26364A]">
+          <h2 className="font-serif text-[2.2rem] sm:text-5xl md:text-6xl font-light leading-[1.1] text-[#26364A] text-balance">
             13 Beautiful Memories
           </h2>
-          <p className="mt-5 font-serif italic text-xl sm:text-2xl text-[#26364A]/70">
+          <p className="mt-4 sm:mt-5 font-serif italic text-lg sm:text-2xl text-[#26364A]/70 text-balance">
             Every photograph holds a laugh, a quiet feeling, or a story I never want to lose.
           </p>
-          <div className="mx-auto mt-7 h-px w-20 bg-[#B69A65]/75" />
+          <div className="mx-auto mt-6 sm:mt-7 h-px w-20 bg-[#B69A65]/75" />
         </motion.header>
 
         {/* Opening Spotlight — Photo 01 */}
-        <div className="mb-24 sm:mb-32">
+        <div className="mb-16 sm:mb-28 lg:mb-32">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 lg:col-start-2">
               <MemoryFrame memory={m1} onOpen={setSelected} index={0} />
@@ -381,31 +384,31 @@ export default function Memories() {
               className="relative flex max-h-[90vh] w-full max-w-4xl flex-col items-center"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="bg-[#FFFFFF] p-2.5 sm:p-4 shadow-2xl">
+              <div className="bg-[#FFFFFF] p-2 sm:p-4 shadow-2xl">
                 <img
                   src={selected.src}
                   alt={selected.title}
-                  className="block max-h-[64vh] sm:max-h-[68vh] w-auto max-w-[86vw] object-contain mx-auto"
+                  className="block max-h-[54vh] sm:max-h-[68vh] w-auto max-w-[88vw] object-contain mx-auto"
                 />
               </div>
 
-              <div className="mt-5 max-w-xl text-center px-2">
-                <p className="text-[11px] uppercase tracking-[0.3em] text-[#D8C3A5]">
+              <div className="mt-4 sm:mt-5 max-w-xl text-center px-2">
+                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[#D8C3A5]">
                   Memory {selectedIndex + 1} of {MEMORIES.length} · {selected.chapter}
                 </p>
-                <h3 className="mt-1.5 font-serif text-2xl sm:text-3xl font-light text-[#F5EFE5]">
+                <h3 className="mt-1 font-serif text-xl sm:text-3xl font-light text-[#F5EFE5] text-balance">
                   {selected.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#F5EFE5]/80">
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#F5EFE5]/80">
                   {selected.caption}
                 </p>
 
                 {/* Mobile prev/next controls */}
-                <div className="mt-5 flex sm:hidden items-center justify-center gap-6">
+                <div className="mt-4 flex sm:hidden items-center justify-center gap-4">
                   <button
                     type="button"
                     onClick={goPrev}
-                    className="inline-flex items-center gap-1.5 border border-[#D8C3A5]/40 px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#F5EFE5]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#D8C3A5]/45 px-5 py-2 text-xs uppercase tracking-[0.18em] text-[#F5EFE5]"
                   >
                     <ChevronLeft className="h-4 w-4" />
                     Prev
@@ -413,7 +416,7 @@ export default function Memories() {
                   <button
                     type="button"
                     onClick={goNext}
-                    className="inline-flex items-center gap-1.5 border border-[#D8C3A5]/40 px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#F5EFE5]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#D8C3A5]/45 px-5 py-2 text-xs uppercase tracking-[0.18em] text-[#F5EFE5]"
                   >
                     Next
                     <ChevronRight className="h-4 w-4" />

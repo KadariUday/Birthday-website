@@ -29,7 +29,7 @@ export default function YesNoStage({ onYes }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, y: -18, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }}
-      className="paper-grain relative min-h-[100svh] w-full flex items-center justify-center overflow-hidden bg-[#F5EFE5] px-6 py-20"
+      className="paper-grain relative min-h-[100svh] w-full flex items-center justify-center overflow-hidden bg-[#F5EFE5] px-5 pt-16 pb-24 sm:px-6 sm:py-20"
       aria-label="Personalized yes or no question"
     >
       <div

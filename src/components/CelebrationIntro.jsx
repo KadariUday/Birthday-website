@@ -9,7 +9,7 @@ export default function CelebrationIntro({ onContinue }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, y: -18, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }}
-      className="paper-grain relative min-h-[100svh] w-full flex items-center justify-center overflow-hidden bg-[#F5EFE5] px-6 sm:px-10 lg:px-16 pt-16 pb-28 sm:py-20"
+      className="paper-grain relative min-h-[100svh] w-full flex items-center justify-center overflow-hidden bg-[#F5EFE5] px-5 sm:px-10 lg:px-16 pt-12 pb-28 sm:py-20"
       aria-label="Birthday celebration introduction"
     >
       <div
@@ -22,14 +22,14 @@ export default function CelebrationIntro({ onContinue }) {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-5xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-14 items-center">
           {/* Editorial copy */}
           <div className="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.12 }}
-              className="inline-flex items-center gap-2.5 mb-5 text-[11px] uppercase tracking-[0.3em] text-[#8B5E5E]"
+              className="inline-flex items-center gap-2.5 mb-3 sm:mb-5 text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#8B5E5E]"
             >
               <Sparkles className="h-3.5 w-3.5 text-[#B69A65]" strokeWidth={1.6} />
               <span>A Celebration For One</span>
@@ -39,9 +39,9 @@ export default function CelebrationIntro({ onContinue }) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="font-serif text-[2.4rem] sm:text-6xl font-normal leading-[1.08] text-[#26364A]"
+              className="font-serif text-[2.2rem] sm:text-6xl font-normal leading-[1.06] text-[#26364A]"
             >
-              <span className="block italic font-light text-[0.72em] text-[#8B5E5E] mb-1">
+              <span className="block italic font-light text-[0.72em] text-[#8B5E5E] mb-0.5 sm:mb-1">
                 Happy Birthday,
               </span>
               <span className="block uppercase tracking-[0.04em]">
@@ -53,14 +53,14 @@ export default function CelebrationIntro({ onContinue }) {
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.8, delay: 0.48 }}
-              className="my-6 h-px w-20 bg-[#B69A65] mx-auto lg:mx-0 origin-left"
+              className="my-4 sm:my-6 h-px w-20 bg-[#B69A65] mx-auto lg:mx-0 origin-left"
             />
 
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.58 }}
-              className="mx-auto lg:mx-0 max-w-lg font-serif text-xl sm:text-2xl font-light leading-relaxed text-[#26364A]/85"
+              className="mx-auto lg:mx-0 max-w-lg font-serif text-lg sm:text-2xl font-light leading-snug sm:leading-relaxed text-[#26364A]/85 text-balance"
             >
               {SITE_CONFIG.heroSubtitle}
             </motion.p>
@@ -69,14 +69,14 @@ export default function CelebrationIntro({ onContinue }) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.78 }}
-              className="mt-9 flex justify-center lg:justify-start"
+              className="mt-6 sm:mt-9 flex justify-center lg:justify-start"
             >
               <motion.button
                 type="button"
                 onClick={onContinue}
                 whileHover={{ y: -2, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="group inline-flex min-h-[50px] items-center gap-3 bg-[#26364A] px-8 py-3.5 text-xs uppercase tracking-[0.22em] text-[#F5EFE5] shadow-[0_14px_30px_-14px_rgba(38,54,74,0.5)] transition-colors hover:bg-[#1B2736] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B69A65] cursor-pointer"
+                className="group inline-flex min-h-[48px] sm:min-h-[50px] items-center gap-3 bg-[#26364A] px-7 sm:px-8 py-3 text-xs uppercase tracking-[0.22em] text-[#F5EFE5] shadow-[0_14px_30px_-14px_rgba(38,54,74,0.5)] transition-colors hover:bg-[#1B2736] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B69A65] cursor-pointer"
               >
                 <span>See Your Cake</span>
                 <ArrowRight
@@ -94,7 +94,7 @@ export default function CelebrationIntro({ onContinue }) {
             transition={{ duration: 1.0, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 order-1 lg:order-2 flex justify-center"
           >
-            <div className="relative w-full max-w-[235px] sm:max-w-[340px] lg:max-w-[360px]">
+            <div className="relative w-full max-w-[185px] sm:max-w-[330px] lg:max-w-[360px]">
               <div
                 aria-hidden="true"
                 className="absolute -bottom-3.5 -right-3.5 inset-0 border border-[#B69A65]/50 bg-[#D8C3A5]/30"

@@ -57,7 +57,7 @@ export default function FinalSurprise({ onRestart }) {
   return (
     <section
       id="surprise"
-      className="relative overflow-hidden bg-gradient-to-b from-[#26364A] via-[#202E40] to-[#17212E] py-24 sm:py-32 px-6 sm:px-10 lg:px-16 text-[#F5EFE5]"
+      className="relative overflow-x-clip bg-gradient-to-b from-[#26364A] via-[#202E40] to-[#17212E] pt-20 pb-28 sm:py-28 lg:py-32 px-5 sm:px-10 lg:px-16 text-[#F5EFE5]"
     >
       {/* Subtle warm lighting */}
       <div
